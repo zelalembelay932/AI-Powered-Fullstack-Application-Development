@@ -5,6 +5,7 @@
 ![Backend](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-green)
 ![Database](https://img.shields.io/badge/Database-MySQL-lightgrey)
 ![AI](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2)
+[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/zelalembelay932/badge.svg)](https://hub.xerj.org/contributors/zelalembelay932)
 
 A practical record of my journey from web development fundamentals to full-stack application development and AI integration. This repository contains course exercises, technical notes, frontend recreations, backend development practice, database projects, React applications, API integrations, and complete project milestones.
 

@@ -21,6 +21,61 @@ export const createQuestionValidation = [
   validationErrorHandler,
 ];
 
+// Validating the title Field
+
+// body("title") => Selects title from req.body.
+// .notEmpty()   => Rejects empty/missing title.
+    // Checks that the title field exists and is not an empty string (""), null, or undefined.
+
+// .withMessage(...) => 
+    // Sets a custom error message that replaces the default express-validator message if .notEmpty() fails.
+
+
+
+// .isString() =>  
+      //  Ensures the incoming value is a text string rather than a number, boolean, array, or object.
+
+// .isLength({min:5,max:255}) => Requires the title to be 5–255 characters.
+    // Enforces that the text length is at least 5 characters and no more than 255 characters.
+
+// .withMessage("Question title must be between 5 and 255 characters"): 
+    // Sets the error message if the character count falls outside the 5 to 255 range.
+
+
+// .trim()  => Trims leading/trailing whitespace.
+    // Acts as a sanitizer that removes extra spaces from the beginning and end of the `title` string before passing it to your route handler.
+
+// body("content") => Applies equivalent checks to the question body.
+
+
+// validationErrorHandler  => Checks validationResult(req); returns 400 on invalid input,
+// otherwise continues.
+
+
+
+
+// Validating the content Field
+
+// • body("content"): Targets the content property inside req.body (req.body.content).
+
+// • .notEmpty(): Verifies that content is provided and is not blank.
+
+// • .withMessage("Question content is required"): Sets the custom error message if content is missing.
+
+// • .isString(): Confirms that content is a valid string data type.
+
+// • .withMessage("Question content must be a string"): Sets the error message if a non-string value is sent.
+
+// • .isLength({ min: 10 }): Requires content to be at least 10 characters long, with no upper limit defined.
+
+// • .withMessage("Question content must be at least 10 characters"): Sets the custom error message if the text is shorter than 10 characters.
+
+// • .trim(): Strips leading and trailing whitespace from content.
+
+
+
+
+
 export const getQuestionsValidation = [
   query("search")
     .optional()

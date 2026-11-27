@@ -3,7 +3,7 @@ import { safeExecute } from '../../../../db/config.js';
 import { ServiceUnavailableError } from '../../../utils/errors/index.js';
 
 const GEMINI_EMBEDDING_MODEL =
-  process.env.GEMINI_EMBEDDING_MODEL || 'gemini-embedding-001';
+  process.env.GEMINI_EMBEDDING_MODEL || 'gemini-embedding-2';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 

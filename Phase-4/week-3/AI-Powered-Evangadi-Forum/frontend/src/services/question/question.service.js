@@ -29,7 +29,9 @@ export const questionService = {
     return response.data;
   },
   async generateQuestionDraftCoach(payload) {
-    const response = await apiClient.post('/api/questions/draft-coach', payload);
+    const response = await apiClient.post('/api/questions/draft-coach', payload, {
+      timeout: 120000,
+    });
     return response.data;
   },
   async assessAnswerFit(questionHash, answerText) {

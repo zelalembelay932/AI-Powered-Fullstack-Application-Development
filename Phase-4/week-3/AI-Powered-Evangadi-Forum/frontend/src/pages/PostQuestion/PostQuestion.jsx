@@ -26,7 +26,13 @@ export default function PostQuestion() {
       const response = await questionService.generateQuestionDraftCoach(formData);
       setCoachFeedback(response.data);
     } catch (err) {
-      setError(err.response?.data?.msg || err.response?.data?.message || "Unable to generate draft feedback.");
+      const message =
+        err.response?.data?.msg ||
+        err.response?.data?.message ||
+        (err.code === "ECONNABORTED" || err.code === "ETIMEDOUT"
+          ? "AI feedback took too long to respond. Please try again."
+          : "Unable to generate draft feedback.");
+      setError(message);
     } finally {
       setIsCoaching(false);
     }

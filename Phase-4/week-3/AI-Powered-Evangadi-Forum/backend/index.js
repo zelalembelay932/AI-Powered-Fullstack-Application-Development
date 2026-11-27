@@ -22,8 +22,10 @@ app.get('/health', authenticateUser, (req, res) => {
 });
 
 // main router
+// Adds /api prefix to every route inside mainRouter.
 app.use('/api', mainRouter);
 
+// Registers centralized error handling after the routes.
 app.use(errorHandler);
 
 // Start server

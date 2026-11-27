@@ -21,6 +21,7 @@ const normalizeEmail = email => email.trim().toLowerCase();
  * @param {string} email - The email to check.
  * @returns {Promise<boolean>} True if the user exists, false otherwise.
  */
+
 export const checkUserExists = async email => {
   const normalizedEmail = normalizeEmail(email);
   const sql = 'SELECT user_id FROM users WHERE email = ? LIMIT 1';

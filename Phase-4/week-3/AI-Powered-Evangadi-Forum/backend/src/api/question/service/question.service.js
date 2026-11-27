@@ -1,4 +1,7 @@
 import crypto from 'crypto';
+// crypto is a built-in Node.js module that provides cryptographic functionality.
+// It provides functionality for generating random bytes, creating hashes, encryption-related operations, and other cryptographic tasks.
+
 import { safeExecute } from '../../../../db/config.js';
 import { BadRequestError, NotFoundError } from '../../../utils/errors/index.js';
 import {
@@ -11,7 +14,12 @@ import {
 } from './vector.service.js';
 
 const generateQuestionHash = () => crypto.randomBytes(8).toString('hex');
-
+// It generates eight cryptographically random bytes.
+// .toString('hex')
+    // This converts those random bytes into a hexadecimal string.
+        // Example
+        // a1b2c3d4e5f67890
+    
 /**
  * Creates a new question and stores its vector embedding for semantic search.
  * @param {Object} payload - The question data
@@ -101,6 +109,10 @@ try {
     question: creationResult,
   };
 };
+
+
+
+
 
 const buildQuestionFilters = filters => {
   const conditions = [];
@@ -266,56 +278,6 @@ export const getSingleQuestionService = async ({ questionHash }) => {
  * Performs semantic search on questions using vector similarity.
  * @param {Object} params - Search parameters
  */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
   /**

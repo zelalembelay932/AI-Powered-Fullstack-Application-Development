@@ -11,14 +11,14 @@ import {
 const router = express.Router();
 
 /**
- * @route POST /api/auth/register
+ * @route POST http://localhost:3777/api/auth/register
  * @desc Register a new user
  * @access Public
  */
 router.post('/register', registerValidation, registerController);
 
 /**
- * @route POST /api/auth/login
+ * @route POST http://localhost:3777/api/auth/login
  * @desc Authenticate user and get token
  * @access Public
  */

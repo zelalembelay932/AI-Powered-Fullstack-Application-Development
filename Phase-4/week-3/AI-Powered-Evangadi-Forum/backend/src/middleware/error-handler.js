@@ -13,3 +13,11 @@ export const errorHandler = (err, req, res, next) => {
 
   return res.status(customError.statusCode).json({ msg: customError.msg });
 };
+
+// The error handler sends JSON `{ msg }`. 
+
+// If the error has statusCode, it uses it; otherwise it returns 500. 
+// ER_DUP_ENTRY is translated into a 400 duplicate-value message. 
+
+// The custom error classes define 400, 401, 404 and 503 statuses.
+

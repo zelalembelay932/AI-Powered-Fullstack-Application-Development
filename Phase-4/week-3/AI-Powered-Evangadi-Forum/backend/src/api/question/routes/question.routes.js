@@ -5,6 +5,7 @@ import {
   getQuestionsController,
   searchQuestionsSemanticController,
   getSingleQuestionController,
+  updateQuestionController,
   generateQuestionDraftCoachController,
   assessAnswerAgainstQuestionController,
 } from "../controller/question.controller.js";
@@ -14,6 +15,7 @@ import {
   getQuestionsValidation,
   searchQuestionsSemanticValidation,
   getSingleQuestionValidation,
+  updateQuestionValidation,
   generateQuestionDraftCoachValidation,
   assessAnswerAgainstQuestionValidation,
 } from "../validations/question.validation.js";
@@ -124,6 +126,19 @@ router.get(
   authenticateUser,
   getSingleQuestionValidation,
   getSingleQuestionController,
+);
+
+
+/**
+ * @route PATCH /api/questions/:questionHash
+ * @desc Update a question's title and content (author only)
+ * @access Private
+ */
+router.patch(
+  '/:questionHash',
+  authenticateUser,
+  updateQuestionValidation,
+  updateQuestionController,
 );
 
 

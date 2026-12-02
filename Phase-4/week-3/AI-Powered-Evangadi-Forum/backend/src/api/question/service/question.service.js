@@ -3,7 +3,11 @@ import crypto from 'crypto';
 // It provides functionality for generating random bytes, creating hashes, encryption-related operations, and other cryptographic tasks.
 
 import { safeExecute } from '../../../../db/config.js';
-import { BadRequestError, NotFoundError } from '../../../utils/errors/index.js';
+import {
+  BadRequestError,
+  NotFoundError,
+  UnauthenticatedError,
+} from '../../../utils/errors/index.js';
 import {
   findSimilarQuestionsByQuestionId,
   findSimilarQuestionsByText,
@@ -273,6 +277,73 @@ export const getSingleQuestionService = async ({ questionHash }) => {
     total: answers.length,
   },
 };
+};
+
+/**
+ * Updates an existing question's title and content. Only the original author
+ * can update their own question.
+ * @param {Object} payload - The update payload
+ * @param {string} payload.questionHash - Public hash identifier of the question
+ * @param {string} payload.userId - ID of the authenticated user
+ * @param {string} payload.title - Updated title
+ * @param {string} payload.content - Updated content/body
+ * @returns {Promise<Object>} The updated question with its answers
+ */
+export const updateQuestionService = async ({
+  questionHash,
+  userId,
+  title,
+  content,
+}) => {
+  const questionRows = await safeExecute(
+    'SELECT question_id AS id, user_id AS userId, title FROM questions WHERE question_hash = ? LIMIT 1',
+    [questionHash],
+  );
+  if (questionRows.length === 0) {
+    throw new NotFoundError('Question not found');
+  }
+
+  const existing = questionRows[0];
+  if (Number(existing.userId) !== Number(userId)) {
+    throw new UnauthenticatedError(
+      'You are not authorized to update this question',
+    );
+  }
+
+  await safeExecute(
+    'UPDATE questions SET title = ?, content = ?, updated_at = CURRENT_TIMESTAMP WHERE question_id = ?',
+    [title, content, existing.id],
+  );
+
+  // Keep the semantic embedding in sync when the title changes (best-effort).
+  if (existing.title !== title) {
+    const sourceText = normalizeQuestionText({ title });
+    try {
+      const embeddingResult = await generateQuestionEmbedding(sourceText, {
+        questionId: existing.id,
+      });
+      await storeQuestionVector({
+        questionId: existing.id,
+        sourceText,
+        embedding: embeddingResult.embedding,
+        status: 'ready',
+      });
+    } catch (error) {
+      console.error('=== FAILED TO UPDATE VECTOR FOR QUESTION ===');
+      console.error('Question ID:', existing.id);
+      console.error('Operation: question update');
+      console.error('Error:', error);
+      console.error('===========================================');
+      await storeQuestionVector({
+        questionId: existing.id,
+        sourceText,
+        embedding: [],
+        status: 'failed',
+      }).catch(e => console.error('Failed to save failed status', e));
+    }
+  }
+
+  return getSingleQuestionService({ questionHash });
 };
 /**
  * Performs semantic search on questions using vector similarity.

@@ -6,6 +6,7 @@ import {
   getQuestionsService,
   searchQuestionsSemanticService,
   getSingleQuestionService,
+  updateQuestionService,
 } from '../service/question.service.js';
 import {
   generateQuestionDraftCoachService,
@@ -109,6 +110,35 @@ export const getSingleQuestionController = async (req, res, next) => {
     res.status(StatusCodes.OK).json({
       success: true,
       message: "Question fetched successfully.",
+      ...result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Handles updating a question's title and content (author only).
+ *
+ * @param {import('express').Request} req - The Express request object.
+ * @param {import('express').Response} res - The Express response object.
+ * @param {import('express').NextFunction} next - The Express next function.
+ * @returns {Promise<void>}
+ */
+export const updateQuestionController = async (req, res, next) => {
+  try {
+    const { questionHash } = req.params;
+    const { title, content } = req.body;
+    const result = await updateQuestionService({
+      questionHash,
+      userId: req.user.id,
+      title,
+      content,
+    });
+
+    res.status(StatusCodes.OK).json({
+      success: true,
+      message: 'Question updated successfully.',
       ...result,
     });
   } catch (error) {

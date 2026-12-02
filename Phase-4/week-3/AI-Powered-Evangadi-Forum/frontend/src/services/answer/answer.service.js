@@ -5,4 +5,8 @@ export const answerService = {
     const response = await apiClient.post('/api/answers', { questionId, content });
     return response.data;
   },
+  async updateAnswer(answerId, content) {
+    const response = await apiClient.patch(`/api/answers/${answerId}`, { content });
+    return response.data;
+  },
 };

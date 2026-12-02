@@ -15,6 +15,10 @@ export const questionService = {
     const response = await apiClient.post('/api/questions', payload);
     return response.data;
   },
+  async updateQuestion(questionHash, payload) {
+    const response = await apiClient.patch(`/api/questions/${questionHash}`, payload);
+    return response.data;
+  },
   async searchQuestionsSemantic(query, k = 5) {
     const response = await apiClient.get('/api/questions/search', {
       params: { query, k },

@@ -120,3 +120,25 @@
 //   "title": "How do I connect React to Express?",
 //   "content": "I am building a React frontend and an Express backend. What is the correct way to configure an API request and handle the JSON response?"
 // }
+
+
+
+
+
+
+
+
+
+
+
+
+// Important distinction:
+        // geminiTextCoach.service.js 
+                // uses Gemini to generate human-readable suggestions.
+        // vector.service.js 
+                // uses Gemini to convert text into numerical vectors.
+        // question.service.js 
+                // coordinates the question database operations and semantic search.
+
+
+
